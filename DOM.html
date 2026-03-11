@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Toggle Demo</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.3s;
+}
+
+
+.light{
+    background-color: #ffffff;
+    color: #222;
+}
+
+.dark{
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+
+</style>
+</head>
+
+<body class="light">
+
+<h1 id="title">Welcome to My Website</h1>
+
+<p>
+This is a simple webpage demonstrating how JavaScript can dynamically
+change content and switch between light and dark themes.
+</p>
+
+<button id="themeBtn">Switch to Dark Mode</button>
+
+<script>
+
+const button = document.getElementById("themeBtn");
+const body = document.body;
+
+button.addEventListener("click", function(){
+
+    if(body.classList.contains("light")){
+        body.classList.remove("light");
+        body.classList.add("dark");
+        button.innerText = "Switch to Light Mode";
+    }
+    else{
+        body.classList.remove("dark");
+        body.classList.add("light");
+        button.innerText = "Switch to Dark Mode";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
